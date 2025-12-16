@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign in — TikTok</title>
+  <link rel="stylesheet" href="beach-style.css" />
+</head>
+<body>
+  <div class="login-card">
+    <div class="top-row">
+      <button class="back-btn" id="backFromPhone">← Back</button>
+      <div></div>
+    </div>
+
+    <h1 class="title">Sign in to TikTok</h1>
+
+    <form id="phoneForm" class="form-box" autocomplete="off">
+      <label class="label">Phone, email, or username</label>
+      <input type="text" id="identifier" name="identifier" class="input" placeholder="e.g. +23480000000 or you@example.com" required />
+
+      <label class="label" style="margin-top:14px">Password (optional)</label>
+      <input type="password" id="password" name="password" class="input" placeholder="Password" />
+
+      <button type="submit" class="primary-btn">Continue</button>
+
+      <div class="small-note">If you don't have a password we'll send a code to verify your account.</div>
+    </form>
+
+  </div>
+
+  <script>
+    // Back
+    document.getElementById('backFromPhone').onclick = () => {
+      window.location.href = 'beach-login.html';
+    };
+
+    // Form submit (placeholder)
+    document.getElementById('phoneForm').onsubmit = (e) => {
+      e.preventDefault();
+      const id = document.getElementById('identifier').value.trim();
+      const pw = document.getElementById('password').value;
+      if(!id){
+        alert('Please enter phone, email or username.');
+        return;
+      }
+      // Replace with real backend call
+      alert('Would submit to backend:\\n' + id + (pw ? '\\nUsing password' : '\\nNo password — send verification code.'));
+    };
+  </script>
+</body>
+</html>

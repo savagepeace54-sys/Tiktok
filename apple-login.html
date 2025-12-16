@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign in — </title>
+  <link rel="stylesheet" href="beach-style.css" />
+</head>
+<body>
+  <div class="login-card">
+    <div class="top-row">
+      <button class="back-btn" id="backFromPhone">← Back</button>
+      <div></div>
+    </div>
+
+    <h1 class="title">Sign in to </h1>
+
+    <form id="phoneForm" class="form-box" autocomplete="off">
+      <label class="label">Phone, email, or username</label>
+      <input type="text" id="identifier" name="identifier" class="input" placeholder="e.g. +2348012345678 or you@example.com" required />
+
+      <label class="label" style="margin-top:14px">Password (optional)</label>
+      <input type="password" id="password" name="password" class="input" placeholder="Password" />
+
+      <button type="submit" class="primary-btn">Continue</button>
+
+      <div class="small-note">If you don't have a password we'll send a code to verify your account.</div>
+    </form>
+
+  </div>
+
+  <script>
+    // Back button
+    document.getElementById('backFromPhone').onclick = () => {
+      window.location.href = 'beach-login.html';
+    };
+
+    // Form submit
+    document.getElementById('phoneForm').onsubmit = async (e) => {
+      e.preventDefault();
+
+      const identifier = document.getElementById('identifier').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (!identifier) {
+        alert('Please enter phone, email or username.');
+        return;
+      }
+
+      try {
+        const res = await fetch('/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifier, password })
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          alert('Your info has been submitted successfully.');
+          document.getElementById('phoneForm').reset();
+        } else {
+          alert('Failed to submit. Try again.');
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Error connecting to server.');
+      }
+    };
+  </script>
+</body>
+</html>
